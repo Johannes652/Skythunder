@@ -15,6 +15,10 @@ class SkythunderConfig : Config() {
     @Category(name = "Fishing", desc = "Fishing settings")
     var fishing: Fishing = Fishing()
 
+    @Expose @JvmField
+    @Category(name = "Visuals", desc = "Visual and rendering settings")
+    var visuals: Visual = Visual()
+
     class General {
         @Expose @JvmField
         @ConfigOption(name = "Debug Logs", desc = "Print extra debug output to the log")
@@ -40,5 +44,17 @@ class SkythunderConfig : Config() {
             SeaCreature.LORD_JAWBUS to "skythunder:vine_boom",
             SeaCreature.RAGNAROK to "skythunder:yippe"
         )
+    }
+
+    class Visual {
+        @Expose @JvmField
+        @ConfigEditorBoolean
+        @ConfigOption(name = "Hide Close Potion Particles", desc = "Hide potion particles within chosen distance")
+        var cullClosePotionParticles: Boolean = false
+
+        @Expose @JvmField
+        @ConfigOption(name = "Hide Potion Particles Distance", desc = "Hide potion particles distance from player")
+        @ConfigEditorSlider(minValue = 0f, maxValue = 5f, minStep = 0.1f)
+        var potionParticleCullDistance: Float = 1f
     }
 }
